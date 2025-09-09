@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete RAG & LangChain Knowledge Flowchart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .section {
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .subsection {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #4facfe;
+        }
+
+        .subsection-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .topic-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            transition: all 0.3s ease;
+        }
+
+        .topic-card:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+            transform: scale(1.02);
+        }
+
+        .topic-title {
+            font-weight: 600;
+            color: #1976d2;
+            margin-bottom: 8px;
+        }
+
+        .topic-content {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .flow-arrow {
+            text-align: center;
+            font-size: 2rem;
+            color: #4facfe;
+            margin: 10px 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box:focus {
+            border-color: #4facfe;
+        }
+
+        .highlight {
+            background: yellow !important;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .topic-grid { grid-template-columns: 1fr; }
+            .controls { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Complete RAG & LangChain Knowledge Map</h1>
+            <p>Comprehensive guide covering all topics and subtopics from your study materials</p>
+        </div>
+
+        <div class="controls">
+            <button class="btn" onclick="showAll()">Show All Sections</button>
+            <button class="btn" onclick="hideAll()">Collapse All</button>
+            <button class="btn" onclick="exportToPDF()">Download PDF</button>
+            <button class="btn" onclick="printPage()">Print</button>
+        </div>
+
+        <input type="text" class="search-box" placeholder="Search topics..." oninput="searchContent(this.value)">
+
+        <div class="flowchart">
+            <!-- Foundation Concepts -->
+            <div class="section" id="foundation">
+                <div class="section-title">Foundation Concepts</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">Language Models & Transformers</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Transformer Architecture</div>
+                            <div class="topic-content">Encoder-decoder architecture, self-attention mechanisms, positional encoding</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Architectural Variants</div>
+                            <div class="topic-content">Encoder-only (BERT), Decoder-only (GPT), Encoder-decoder models</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Auto-Regressive Generation</div>
+                            <div class="topic-content">Next token prediction, sequential generation, prompt-based completion</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Self-Supervised Learning</div>
+                            <div class="topic-content">Language modeling, sentence embeddings, inherent data structure utilization</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Foundation Models</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Pre-trained Models</div>
+                            <div class="topic-content">Web-scale training, broad applicability, time/resource efficiency</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Model Evolution</div>
+                            <div class="topic-content">GPT (117M) → GPT-2 (1.5B) → GPT-3 (175B) parameters</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Model Characteristics</div>
+                            <div class="topic-content">Generalized, adaptable, large-scale, self-supervised</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Applications & Benefits</div>
+                            <div class="topic-content">NLP, computer vision, genomics, accessibility, performance advantages</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <!-- Search & Retrieval Methods -->
+            <div class="section" id="search-retrieval">
+                <div class="section-title">Search & Retrieval Methods</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">Search Types</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Semantic Search</div>
+                            <div class="topic-content">Meaning-based matching, sentence embeddings, cosine similarity, contextual understanding</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Keyword Search</div>
+                            <div class="topic-content">BM25 algorithm, term frequency, exact term matching, traditional IR methods</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Hybrid Search</div>
+                            <div class="topic-content">Combine semantic + keyword, reciprocal rank fusion, best of both approaches</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Metadata Filtering</div>
+                            <div class="topic-content">Pre-search filtering, attribute-based selection, focused search scope</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Similarity Measures</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Cosine Similarity</div>
+                            <div class="topic-content">Vector alignment measurement, magnitude-independent, directional similarity</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Dot Product</div>
+                            <div class="topic-content">Faster computation, magnitude + direction, confidence encoding, modern embedding training</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Distance Metrics</div>
+                            <div class="topic-content">Euclidean distance, Manhattan distance, application-specific choices</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Search Strategy Selection</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Exact Term Match</div>
+                            <div class="topic-content">Legal clauses, technical specifications → Keyword search only</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Concept Search</div>
+                            <div class="topic-content">Research, general Q&A → Semantic search</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Domain + Semantic</div>
+                            <div class="topic-content">E-commerce, filtered RAG → Hybrid approach</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <!-- Indexing Strategies -->
+            <div class="section" id="indexing">
+                <div class="section-title">Advanced Indexing Strategies</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">Approximate Nearest Neighbor (ANN)</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Locality Sensitive Hashing</div>
+                            <div class="topic-content">Hyperplane-based bucketing, probabilistic similarity, fast approximate search</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Inverted File Index (IVF)</div>
+                            <div class="topic-content">K-means clustering, centroid-based search, cluster navigation</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Navigable Small World (NSW)</div>
+                            <div class="topic-content">Graph-based navigation, greedy search, step-by-step approach</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Hierarchical NSW (HNSW)</div>
+                            <div class="topic-content">Multi-layer graphs, sparse-to-dense navigation, efficient scaling</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Performance Considerations</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Latency Optimization</div>
+                            <div class="topic-content">Search speed optimization, retrieval bottleneck mitigation</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Freshness Management</div>
+                            <div class="topic-content">Real-time document addition, knowledge base updates</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Memory Efficiency</div>
+                            <div class="topic-content">Compact representations, quantization techniques, storage optimization</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <!-- Reranking & Selection -->
+            <div class="section" id="reranking">
+                <div class="section-title">Reranking & Result Selection</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">Reranking Methods</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Cross-Encoders</div>
+                            <div class="topic-content">Precise scoring, token-level interactions, quality improvement over bi-encoders</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">LLM-based Reranking</div>
+                            <div class="topic-content">Advanced understanding, context-aware scoring, computational cost considerations</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Hybrid Scoring</div>
+                            <div class="topic-content">Multiple signal combination, metadata integration, relevance optimization</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Diversity & Selection</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Maximal Marginal Relevance (MMR)</div>
+                            <div class="topic-content">Relevance vs novelty balance, duplicate reduction, diverse context curation</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Result Filtering</div>
+                            <div class="topic-content">Top-k to top-r selection, quality thresholding, context window optimization</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Context Assembly</div>
+                            <div class="topic-content">Chunk concatenation, context window management, LLM input preparation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <!-- RAG Implementation -->
+            <div class="section" id="rag-implementation">
+                <div class="section-title">RAG Implementation Patterns</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">LangChain RAG</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">One-liner RAG</div>
+                            <div class="topic-content">Loading, chunking, embedding, vector DB build, search, LLM answer in single operation</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Step-by-step RAG</div>
+                            <div class="topic-content">Detailed control, transparency at each stage, customizable pipeline</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Chain Types</div>
+                            <div class="topic-content">Basic bundling vs advanced options (MapReduce, parallel processing)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Advanced RAG Patterns</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">MapReduce Chain</div>
+                            <div class="topic-content">Individual chunk processing, multiple LLM calls, result aggregation</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Multi-modal RAG</div>
+                            <div class="topic-content">Text, images, audio integration, comprehensive information retrieval</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Agent-based RAG</div>
+                            <div class="topic-content">Tool integration, dynamic decision making, complex task automation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <!-- Fine-tuning vs RAG -->
+            <div class="section" id="finetuning-comparison">
+                <div class="section-title">Fine-tuning vs RAG Approaches</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">Fine-tuning Methods</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Supervised Fine-tuning (SFT)</div>
+                            <div class="topic-content">Domain-specific labeled data, weight updates, specialized performance</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Parameter Efficient Fine-tuning (PEFT)</div>
+                            <div class="topic-content">Adapters, LoRA, reduced computational requirements, multi-tenant support</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Domain Adaptive Pre-training (DAPT)</div>
+                            <div class="topic-content">Domain-specific vocabulary, jargon learning, continued pre-training</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Approach Selection Framework</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Prompting/ICL</div>
+                            <div class="topic-content">Zero/few-shot baselines, quick steering without training</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">When to Fine-tune</div>
+                            <div class="topic-content">Format brittleness, domain jargon missing, tone/safety issues, skill internalization</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">When to Use RAG</div>
+                            <div class="topic-content">Knowledge changes daily, citations needed, fresh information requirements</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <!-- Case Studies -->
+            <div class="section" id="case-studies">
+                <div class="section-title">Real-world Case Studies</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">Healthcare RAG System</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Knowledge Base</div>
+                            <div class="topic-content">Clinical guidelines, drug manuals, hospital protocols, SOAP notes, lab results</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Specialized Processing</div>
+                            <div class="topic-content">OCR for scanned docs, table extraction, JSON conversion, medical abbreviations</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Domain Embeddings</div>
+                            <div class="topic-content">BioBERT, PubMedBERT for medical context, specialized medical embeddings</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Privacy Considerations</div>
+                            <div class="topic-content">Patient name anonymization, ID replacement, HIPAA compliance</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Study Abroad Advisory</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Knowledge Sources</div>
+                            <div class="topic-content">University rankings, visa information, study guides, application data, community reviews</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Preprocessing Needs</div>
+                            <div class="topic-content">Program name normalization, currency standardization, sentiment analysis</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Query Types</div>
+                            <div class="topic-content">Application deadlines, university comparisons, visa requirements, scholarship information</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Developer Portal Assistant</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Document Types</div>
+                            <div class="topic-content">API documentation, SDK references, code examples, troubleshooting guides</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Chunking Strategy</div>
+                            <div class="topic-content">Method-based chunking, code block preservation, hierarchical structure</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Metadata Focus</div>
+                            <div class="topic-content">API endpoints, parameters, response formats, code languages, version tags</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <!-- Evaluation & Optimization -->
+            <div class="section" id="evaluation">
+                <div class="section-title">RAG Evaluation & Optimization</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">Evaluation Metrics</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Retrieval Metrics</div>
+                            <div class="topic-content">Precision@K, Recall@K, Mean Reciprocal Rank (MRR), NDCG</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Generation Quality</div>
+                            <div class="topic-content">Faithfulness, relevance, coherence, groundedness, citation accuracy</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">End-to-end Metrics</div>
+                            <div class="topic-content">Answer accuracy, user satisfaction, task completion rates</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">System Metrics</div>
+                            <div class="topic-content">Latency, throughput, cost per query, freshness lag</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Optimization Strategies</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Prompt Orchestration</div>
+                            <div class="topic-content">Template optimization, role definition, constraint specification, citation formatting</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Grounding Techniques</div>
+                            <div class="topic-content">Source attribution, policy compliance, hallucination reduction</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Chain Optimization</div>
+                            <div class="topic-content">Pipeline refinement, bottleneck identification, performance tuning</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <!-- Advanced Topics -->
+            <div class="section" id="advanced-topics">
+                <div class="section-title">Advanced RAG Topics</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">Multi-modal RAG</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Graph Integration</div>
+                            <div class="topic-content">Knowledge graphs, entity relationships, structured knowledge representation</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Multi-database RAG</div>
+                            <div class="topic-content">SQL DB, Vector DB, Graph DB integration, comprehensive data access</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Real-time Processing</div>
+                            <div class="topic-content">Streaming data, live updates, continuous learning systems</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Enterprise Considerations</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Security & Privacy</div>
+                            <div class="topic-content">Access control, data encryption, audit trails, compliance requirements</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Scalability</div>
+                            <div class="topic-content">Horizontal scaling, load balancing, distributed systems, cost optimization</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Governance</div>
+                            <div class="topic-content">Data lineage, version control, model governance, quality assurance</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <!-- Future Directions -->
+            <div class="section" id="future-directions">
+                <div class="section-title">Future Directions & Trends</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">Emerging Techniques</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Agentic RAG</div>
+                            <div class="topic-content">Tool integration, decision making, autonomous information gathering</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Adaptive Retrieval</div>
+                            <div class="topic-content">Dynamic chunk selection, context-aware retrieval, personalized search</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Federated RAG</div>
+                            <div class="topic-content">Distributed knowledge bases, privacy-preserving retrieval, collaborative systems</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Research Directions</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Neural-Symbolic Integration</div>
+                            <div class="topic-content">Combining neural networks with symbolic reasoning, interpretable AI</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Continuous Learning</div>
+                            <div class="topic-content">Online adaptation, incremental updates, lifelong learning systems</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Multimodal Understanding</div>
+                            <div class="topic-content">Vision-language models, audio processing, unified multimodal retrieval</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function showAll() {
+                document.querySelectorAll('.section').forEach(section => {
+                    section.style.display = 'block';
+                });
+            }
+
+            function hideAll() {
+                document.querySelectorAll('.subsection').forEach(subsection => {
+                    subsection.style.display = subsection.style.display === 'none' ? 'block' : 'none';
+                });
+            }
+
+            function searchContent(query) {
+                const sections = document.querySelectorAll('.section');
+                const searchTerm = query.toLowerCase();
+
+                // Clear previous highlights
+                document.querySelectorAll('.highlight').forEach(el => {
+                    el.classList.remove('highlight');
+                });
+
+                if (!searchTerm) {
+                    sections.forEach(section => section.style.display = 'block');
+                    return;
+                }
+
+                sections.forEach(section => {
+                    const text = section.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        section.style.display = 'block';
+                        
+                        // Highlight matching terms
+                        const walker = document.createTreeWalker(
+                            section,
+                            NodeFilter.SHOW_TEXT,
+                            null,
+                            false
+                        );
+
+                        const textNodes = [];
+                        let node;
+                        while (node = walker.nextNode()) {
+                            textNodes.push(node);
+                        }
+
+                        textNodes.forEach(textNode => {
+                            if (textNode.textContent.toLowerCase().includes(searchTerm)) {
+                                const parent = textNode.parentNode;
+                                if (!parent.classList.contains('highlight')) {
+                                    parent.classList.add('highlight');
+                                }
+                            }
+                        });
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+            }
+
+            function exportToPDF() {
+                window.print();
+            }
+
+            function printPage() {
+                window.print();
+            }
+
+            // Add section toggle functionality
+            document.querySelectorAll('.section-title').forEach(title => {
+                title.addEventListener('click', function() {
+                    const section = this.parentElement;
+                    const subsections = section.querySelectorAll('.subsection');
+                    const isHidden = subsections[0].style.display === 'none';
+                    
+                    subsections.forEach(subsection => {
+                        subsection.style.display = isHidden ? 'block' : 'none';
+                    });
+                });
+                
+                // Add cursor pointer to show it's clickable
+                title.style.cursor = 'pointer';
+                title.title = 'Click to expand/collapse section';
+            });
+        </script>
+    </div>
+</body>
+</html></div>
+
+            <!-- LangChain Framework -->
+            <div class="section" id="langchain">
+                <div class="section-title">LangChain Framework</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">Core Benefits</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Prompt Management</div>
+                            <div class="topic-content">Template system, parameter substitution, reusable prompts, pre-built prompt hub</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Output Parsing</div>
+                            <div class="topic-content">Auto-generated format instructions, structured responses, modular separation</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Memory Management</div>
+                            <div class="topic-content">Context control, user-specific customization, conversation continuity</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Memory Policies</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">ConversationBufferMemory</div>
+                            <div class="topic-content">Stores entire conversation history in memory buffer</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">ConversationBufferWindowMemory</div>
+                            <div class="topic-content">Memory limited to defined window of recent interactions</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">ConversationTokenBufferMemory</div>
+                            <div class="topic-content">Memory constrained by token count limits</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">ConversationSummaryMemory</div>
+                            <div class="topic-content">Creates summaries of previous conversation context</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Chain Patterns</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Straightforward Chaining</div>
+                            <div class="topic-content">Sequential processing, output-to-input passing, simple pipelining</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Sequential Multi-Input</div>
+                            <div class="topic-content">Multiple input sources, parallel processing, result aggregation</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Routing & Control Flow</div>
+                            <div class="topic-content">Conditional branching, case-based routing, dynamic prompt selection</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <!-- RAG Architecture -->
+            <div class="section" id="rag-architecture">
+                <div class="section-title">RAG Architecture & Core Concepts</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">RAG Fundamentals</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Core Concept</div>
+                            <div class="topic-content">Separation of factual knowledge from reasoning capability</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Parametric vs Non-parametric</div>
+                            <div class="topic-content">Model weights vs external knowledge sources</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Knowledge Types</div>
+                            <div class="topic-content">Static model knowledge vs dynamic external information</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">RAG Advantages</div>
+                            <div class="topic-content">Reduced hallucinations, up-to-date information, transparency, cost efficiency</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">LLM Pipeline Variants</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Black Box LLMs</div>
+                            <div class="topic-content">Direct API usage, prompt engineering focus, general-purpose applications</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Enterprise Applications</div>
+                            <div class="topic-content">Custom solutions, third-party services, domain-specific implementations</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Domain-Specific LLMs</div>
+                            <div class="topic-content">Fine-tuning approaches, weight updates, enterprise data integration</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Multi-Agent Orchestration</div>
+                            <div class="topic-content">Agent composition, complex task automation, workflow orchestration</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <!-- Data Ingestion Pipeline -->
+            <div class="section" id="data-ingestion">
+                <div class="section-title">Data Ingestion Pipeline</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">Data Extraction</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Document Sources</div>
+                            <div class="topic-content">PDFs, Word documents, spreadsheets, APIs, websites, databases, scanned documents, audio/video transcripts</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Open Source Tools</div>
+                            <div class="topic-content">pdfplumber, PyPDF2, Camelot, docx, openpyxl, requests, BeautifulSoup, Pytesseract, easyocr</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Managed Services</div>
+                            <div class="topic-content">Google Document AI, Azure Form Recognizer, AWS Textract</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Processing Steps</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Cleaning & Normalization</div>
+                            <div class="topic-content">Header/footer removal, format standardization, duplicate removal</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Parsing & Structuring</div>
+                            <div class="topic-content">Field extraction, table-like structure creation, data organization</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Enrichment</div>
+                            <div class="topic-content">Metadata addition, context awareness, source attribution</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Connectors & Components</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Document Connectors</div>
+                            <div class="topic-content">PDF/HTML/Docx/CSV parsers, OCR for scanned documents, layout readers</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Metadata Enrichment</div>
+                            <div class="topic-content">Auto-extraction of titles, authors, dates, section headings, entities, document types</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Tokenization</div>
+                            <div class="topic-content">Text-to-token conversion, context limit management, accurate length accounting</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <!-- Chunking Strategies -->
+            <div class="section" id="chunking">
+                <div class="section-title">Chunking Strategies</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">Basic Chunking Methods</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Fixed Size Chunking</div>
+                            <div class="topic-content">Uniform chunk sizes, simple implementation, optimal size 300-500 tokens</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Sliding Window</div>
+                            <div class="topic-content">Overlapping chunks, context preservation across boundaries</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Character-based Splitting</div>
+                            <div class="topic-content">Split by delimiters (newlines, punctuation), preserve sentence boundaries</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Document Structure</div>
+                            <div class="topic-content">Section-based splitting, hierarchical structure preservation</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Advanced Chunking</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Hierarchical Chunking</div>
+                            <div class="topic-content">Multi-level structure, parent-child relationships, context expansion</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Semantic Chunking</div>
+                            <div class="topic-content">Meaning-based grouping, similarity thresholds, context coherence</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">LLM-based Chunking</div>
+                            <div class="topic-content">AI-powered context understanding, expensive but accurate</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Chunking Considerations</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Size Trade-offs</div>
+                            <div class="topic-content">Larger chunks: more context, slower embedding; Smaller chunks: less context, faster processing</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Context Preservation</div>
+                            <div class="topic-content">Overlap strategies, boundary handling, semantic continuity</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <!-- Annotation & Metadata -->
+            <div class="section" id="annotation">
+                <div class="section-title">Annotation & Metadata Management</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">Metadata Types</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Document Metadata</div>
+                            <div class="topic-content">doc_id, chunk_id, title, headings, page_no, source, path/url, author, created, updated</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Content Metadata</div>
+                            <div class="topic-content">section_type, code_lang, has_table, entities[], tags[], breadcrumbs, section_anchor</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Access Metadata</div>
+                            <div class="topic-content">tenant/acl, pii_flags, embed_model, access permissions</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Annotation Utilities</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Filtering</div>
+                            <div class="topic-content">Query-time filtering by source, date, author, region, document type</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Reranking</div>
+                            <div class="topic-content">Metadata-enhanced scoring, relevance boosting</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Citations</div>
+                            <div class="topic-content">Source attribution, document ID retrieval, reference linking</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <!-- Embeddings -->
+            <div class="section" id="embeddings">
+                <div class="section-title">Embeddings & Vector Representation</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">Embedding Concepts</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Dense Embeddings</div>
+                            <div class="topic-content">Mathematical representation, semantic meaning capture, dimension reduction</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Contextual Similarity</div>
+                            <div class="topic-content">Similar context → similar vectors, semantic relationships</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Vector Properties</div>
+                            <div class="topic-content">Compact representation, meaningful dimensions, computational efficiency</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Embedding Models</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Static Models</div>
+                            <div class="topic-content">Word2vec (Google), GloVe (Stanford), FastText (Facebook)</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Dynamic/Contextual</div>
+                            <div class="topic-content">ELMo, BERT embeddings, context-dependent representations</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Modern Practice</div>
+                            <div class="topic-content">Sentence transformers (SBERT), OpenAI embeddings, API-based solutions</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Domain-Specific</div>
+                            <div class="topic-content">BioBERT, PubMedBERT for biomedical, specialized domain embeddings</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Embedding Considerations</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Content Focus</div>
+                            <div class="topic-content">Embed chunk body text, exclude metadata from vectorization</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Model Selection</div>
+                            <div class="topic-content">Domain relevance, performance requirements, cost considerations</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <!-- Vector Databases -->
+            <div class="section" id="vector-db">
+                <div class="section-title">Vector Databases & Storage</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">Database Evolution</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Traditional SQL</div>
+                            <div class="topic-content">Structured data, exact queries, B-tree/hash indexes</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Unstructured DBs</div>
+                            <div class="topic-content">Free text, JSON, logs, keyword search, inverted indexes</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Vector Databases</div>
+                            <div class="topic-content">Semantic similarity search, nearest neighbor retrieval, massive scale support</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Popular Vector Databases</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">FAISS</div>
+                            <div class="topic-content">Open source, research-grade, on-premise, manual scaling</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">ChromaDB</div>
+                            <div class="topic-content">Open source + managed, LangChain integration, easy development</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Weaviate</div>
+                            <div class="topic-content">Open source + managed, automated scaling, hybrid search native</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Pinecone</div>
+                            <div class="topic-content">Fully managed, enterprise-ready, pay-per-use, automated scaling</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Database Features</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Indexing Strategies</div>
+                            <div class="topic-content">Efficient nearest neighbor search, memory optimization, compact structures</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Metadata Support</div>
+                            <div class="topic-content">Vector tagging, filtering capabilities, hybrid queries</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Scalability</div>
+                            <div class="topic-content">Fast lookups, massive scale support, performance optimization</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <!-- Query Pipeline -->
+            <div class="section" id="query-pipeline">
+                <div class="section-title">Query Pipeline & Enhancement</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">Query Processing</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Basic Pipeline</div>
+                            <div class="topic-content">User query → tokenize/embed → vector search → context addition → LLM → response</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Query Enhancement</div>
+                            <div class="topic-content">LLM-based query revision, improved retrieval accuracy</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Query Decomposition</div>
+                            <div class="topic-content">Complex query breakdown, parallel processing, result aggregation</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Query Augmentation Techniques</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <div class="topic-title">Query Rewriting</div>
+                            <div class="topic-content">Ambiguity resolution, vocabulary matching, term expansion</div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-title">Multi-step Processing</div>
+                            <div class="topic-content">Iterative refinement, feedback loops, adaptive search</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓
